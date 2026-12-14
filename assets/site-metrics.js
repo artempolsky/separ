@@ -5,6 +5,11 @@
  const page=document.body.dataset.page==='field-article'?'/reuseconrete.html':'/';
  let count=0,last='';
  const send=(event,detail)=>{
+  // Existing production reporting accepts general enquiries, not a supply event yet.
+  if(detail==='supply'){
+   if(event==='service_select')return;
+   if(event==='enquiry_open')detail='general';
+  }
   if(count>=40||last===event+':'+detail)return;
   last=event+':'+detail;count++;
   fetch('/api/metrics',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:true,body:JSON.stringify({event,detail,page,locale:document.documentElement.lang||'en'})}).catch(()=>{});
@@ -13,7 +18,7 @@
   if(!event.isTrusted)return;
   const target=event.target.closest('button,a');if(!target)return;
   if(target.matches('[data-contact]'))send('enquiry_open',target.dataset.contact||'general');
-  if(target.matches('.service-tab')){const i=[...document.querySelectorAll('.service-tab')].indexOf(target);send('service_select',['inventory','portfolio','lending','territory','custom'][i]);}
+  if(target.matches('.service-tab')){const i=[...document.querySelectorAll('.service-tab')].indexOf(target);send('service_select',['supply','portfolio','lending','territory','custom'][i]);}
   if(target.tagName==='A'){
    let url;try{url=new URL(target.href);}catch{return;}
    if(url.hostname==='demolition.separ.ch')send('outbound','demolition_map');
@@ -24,6 +29,6 @@
    else if(url.origin===location.origin&&['#solutions','#research','#demolition','#about'].includes(url.hash))send('section_open',url.hash.slice(1));
   }
  });
- document.querySelector('#address-request')?.addEventListener('submit',event=>{if(event.isTrusted&&document.querySelector('#property-address')?.value.trim())send('enquiry_open','inventory');});
+ document.querySelector('#address-request')?.addEventListener('submit',event=>{if(event.isTrusted&&document.querySelector('#property-address')?.value.trim())send('enquiry_open','supply');});
  document.querySelector('#language')?.addEventListener('change',()=>send('language_change',document.querySelector('#language').value));
 })();

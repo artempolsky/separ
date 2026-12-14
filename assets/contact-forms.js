@@ -4,7 +4,7 @@
   const form=document.querySelector('#enquiry-form');
   if(!dialog||!form)return;
   const endpoint='/api/enquiry';
-  const contexts=['general','inventory','portfolio','lending','territory','custom','advisory','research'];
+  const contexts=['general','supply','portfolio','lending','territory','custom','advisory','research'];
   const topic=form.elements.topic, locationField=form.elements.address, message=form.elements.message;
   const submit=form.querySelector('[type="submit"]'), status=document.querySelector('#enquiry-status');
   const success=document.querySelector('#enquiry-success');
@@ -23,10 +23,10 @@
     const old=topic.value;
     topic.replaceChildren(...contexts.map((id,n)=>{const option=new Option(c.topics[n],id);return option;}));
     topic.value=contexts.includes(old)?old:current;
-    document.querySelector('#enquiry-location-label').textContent=current==='inventory'?c.enquiryBuilding:c.enquiryLocation;
-    document.querySelector('#enquiry-message-label').textContent=current==='inventory'?c.enquiryMessageOptional:c.enquiryMessage;
-    locationField.required=current==='inventory';
-    message.required=current!=='inventory';
+    document.querySelector('#enquiry-location-label').textContent=current==='supply'?c.enquirySite:c.enquiryLocation;
+    document.querySelector('#enquiry-message-label').textContent=current==='supply'?c.enquiryMessageOptional:c.enquiryMessage;
+    locationField.required=current==='supply';
+    message.required=current!=='supply';
     message.placeholder=c.prompts[i];
     submit.textContent=pending?c.enquirySending:c.enquirySend;
     if(status.textContent)status.textContent=c.enquiryError;
@@ -58,7 +58,7 @@
     event.preventDefault();
     const address=document.querySelector('#property-address');
     if(!address.value.trim()){address.value='';address.reportValidity();return;}
-    open('inventory','address-assessment',address.value.trim());
+    open('supply','address-assessment',address.value.trim());
   });
   form.addEventListener('input',event=>{activeRequest=null;event.target.setCustomValidity?.('');});
   form.addEventListener('submit',async event=>{
@@ -86,6 +86,12 @@
       request_id:requestId,
       _honey:form.elements._honey.value
     };
+    // Live API compatibility until the supply topic is deployed in separ-site.
+    if (data.topic === 'supply') {
+      data.topic = 'general';
+      data.message = ('Material supply matching\n' + data.message).trim();
+      if (data.source === 'supply') data.source = 'website';
+    }
     try {
       const response=await fetch(endpoint,{
         method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
