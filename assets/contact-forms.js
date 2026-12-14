@@ -86,12 +86,6 @@
       request_id:requestId,
       _honey:form.elements._honey.value
     };
-    // Live API compatibility until the supply topic is deployed in separ-site.
-    if (data.topic === 'supply') {
-      data.topic = 'general';
-      data.message = ('Material supply matching\n' + data.message).trim();
-      if (data.source === 'supply') data.source = 'website';
-    }
     try {
       const response=await fetch(endpoint,{
         method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
