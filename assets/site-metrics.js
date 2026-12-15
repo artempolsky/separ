@@ -13,7 +13,7 @@
   if(!event.isTrusted)return;
   const target=event.target.closest('button,a');if(!target)return;
   if(target.matches('[data-contact]'))send('enquiry_open',target.dataset.contact||'general');
-  if(target.matches('.service-tab')){const i=[...document.querySelectorAll('.service-tab')].indexOf(target);send('service_select',['supply','portfolio','lending','territory','custom'][i]);}
+  if(target.matches('.service-tab')&&target.dataset.service)send('service_select',target.dataset.service);
   if(target.tagName==='A'){
    let url;try{url=new URL(target.href);}catch{return;}
    if(url.hostname==='demolition.separ.ch')send('outbound','demolition_map');
@@ -24,6 +24,5 @@
    else if(url.origin===location.origin&&['#solutions','#research','#demolition','#about'].includes(url.hash))send('section_open',url.hash.slice(1));
   }
  });
- document.querySelector('#address-request')?.addEventListener('submit',event=>{if(event.isTrusted&&document.querySelector('#property-address')?.value.trim())send('enquiry_open','supply');});
  document.querySelector('#language')?.addEventListener('change',()=>send('language_change',document.querySelector('#language').value));
 })();

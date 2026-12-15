@@ -1,0 +1,71 @@
+#solutions .intelligence-catalogue{scroll-margin-top:86px}
+#solutions .intelligence-catalogue .service-tab[aria-selected=true]{background:#f2f2ff;color:#15151e}
+#solutions .intelligence-catalogue .service-tab[aria-selected=true] svg{color:#5151c3}
+#solutions .intelligence-catalogue .service-visual-panels{height:auto;align-self:start;min-width:0}
+#solutions .intelligence-catalogue .service-visual.np-preview{height:clamp(520px,33vw,590px);min-height:0}
+#solutions .intelligence-catalogue .intelligence-example{margin:0 0 24px;padding:0;border:0;display:block}
+#solutions .intelligence-catalogue .intelligence-example[hidden]{display:none}
+#solutions .intelligence-example .case-meta{display:flex;justify-content:space-between;gap:10px 18px;align-items:center;margin:0 0 12px;min-height:0;flex-wrap:nowrap}
+#solutions .intelligence-example .example-kind{display:block;font-size:15px;line-height:1.35;color:#555;margin:0 0 6px}
+#solutions .intelligence-example h5{margin:0;font-size:clamp(22px,1.45vw,28px);font-weight:400;letter-spacing:-.025em;line-height:1.2}
+#solutions .intelligence-example .case-client-link{flex:0 0 26%;max-width:157px;min-width:0}
+#solutions .intelligence-example .case-client-link img{display:block;width:100%;height:58px;object-fit:contain;object-position:right center}
+#solutions .intelligence-example>p{font-size:clamp(16px,1vw,19px);line-height:1.46;color:#454545;margin:0;max-width:80ch}
+#solutions .intelligence-catalogue .service-location{display:grid;justify-items:start;gap:9px;padding:20px 0 0;border-top:1px solid var(--detail-rule);min-width:0;width:100%;margin:0}
+#solutions .service-location label{font-size:15px;color:#454545;line-height:1.35}
+#solutions .service-location label span+span{color:#636363}
+#solutions .service-location input{width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;height:48px;color:#111;font:inherit;font-size:18px;background:#fff;border:1px solid #c6c7c7;border-radius:0}
+#solutions .service-location input:focus-visible{outline:2px solid #5959d1;outline-offset:1px}
+#solutions .intelligence-catalogue .service-location .service-action{display:block;border:1px solid #222;background:#202020;font:inherit;font-size:clamp(17px,1.05vw,19px);line-height:1.28;font-weight:400;white-space:normal;max-width:100%;min-height:52px;padding:12px 18px;text-align:center;color:#fff;border-radius:0;box-shadow:none}
+#solutions .intelligence-catalogue .service-location .service-action:hover{background:#424242}
+#solutions .intelligence-catalogue .service-location .service-action:focus-visible{outline:2px solid #5555cb;outline-offset:3px}
+@media(max-width:1250px){
+ #solutions .intelligence-example .case-meta{gap:12px}
+}
+@media(max-width:800px){
+ #solutions .intelligence-catalogue .service-visual-panels{margin-top:8px}
+ #solutions .intelligence-catalogue .intelligence-example{border-top:1px solid var(--detail-rule);padding-top:20px}
+ #solutions .intelligence-catalogue .service-visual.np-preview{height:520px}
+ #solutions .intelligence-catalogue .service-menu{scroll-padding-inline:12px}
+}
+@media(max-width:540px){
+ #solutions .intelligence-example .case-meta{flex-wrap:wrap}
+ #solutions .intelligence-example .case-meta .example-title{flex:1 1 185px}
+ #solutions .intelligence-example .case-meta .case-client-link{flex:0 0 85px}
+ #solutions .intelligence-example .case-meta .case-client-link img{height:42px;object-position:left center}
+}
+
+#solutions .service-catalogue.product-cards-v2 .service-case.intelligence-example{border-top:0;padding-top:0}
+#solutions .intelligence-catalogue .service-location{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-flow:row}
+#solutions .intelligence-catalogue .service-location>*{grid-area:auto/1;margin:0}
+#solutions .intelligence-catalogue .service-location .service-action{margin-top:4px;width:100%}
+@media(max-width:800px){
+ #solutions .service-catalogue.product-cards-v2 .service-case.intelligence-example{border-top:1px solid var(--detail-rule);padding-top:20px}
+}
+@media(min-width:801px) and (max-width:990px){
+}
+@media(max-width:540px){
+}
+@media(max-width:360px){
+}
+@media(min-width:801px) and (max-width:1250px){
+ #solutions .intelligence-catalogue .np-property-row{grid-template-columns:34% minmax(0,1fr);gap:8px}
+}
+/* Maintain the original catalogue grid. Three scopes fit on a single mobile row. */
+@media(max-width:1100px){
+ #solutions .service-catalogue.product-cards-v2 .service-menu{gap:5px;padding:12px 0;align-items:stretch}
+ #solutions .service-catalogue.product-cards-v2 .service-tab{flex:1 1 0;min-width:0;justify-content:center}
+}
+@media(max-width:600px){
+ #solutions .service-catalogue.product-cards-v2 .service-tab{padding:10px 3px;gap:6px;flex-direction:column;line-height:1.2;font-size:clamp(14px,3.6vw,17px)}
+ #solutions .service-catalogue.product-cards-v2 .service-tab span{text-align:center}
+ #solutions .service-catalogue.product-cards-v2 .service-tab svg{width:20px;height:22px}
+}
+@media(min-width:801px) and (max-width:1250px){
+ #solutions .service-catalogue.product-cards-v2 .np-property-row{grid-template-columns:34% minmax(0,1fr);gap:8px}
+}
+
+/* The original drawing starts near x=49 of a 400-unit canvas.
+   Crop the unprinted margin without changing the map aspect ratio. */
+#solutions .service-catalogue .np-property-map>img{width:124%;max-width:none;height:100%;margin-left:-20%;object-fit:cover;object-position:center}
+#solutions .intelligence-catalogue .service-location .project-address{width:100%}

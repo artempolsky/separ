@@ -48,17 +48,20 @@
     render();
   }
   document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListener('click',()=>{
-    open(button.dataset.contact||'general',button.dataset.enquirySource||button.dataset.contact||'header');
+    if(!button.closest('.service-location'))open(button.dataset.contact||'general',button.dataset.enquirySource||button.dataset.contact||'header');
   }));
   topic.addEventListener('change',()=>{const target=topic.value;choose(target);});
   document.querySelector('#language')?.addEventListener('change',()=>queueMicrotask(render));
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  const addressRequest=document.querySelector('#address-request');
-  addressRequest?.addEventListener('submit',event=>{
-    event.preventDefault();
-    const address=document.querySelector('#property-address');
-    if(!address.value.trim()){address.value='';address.reportValidity();return;}
-    open('supply','address-assessment',address.value.trim());
+  document.querySelectorAll('.service-location').forEach(request=>{
+    request.addEventListener('submit',event=>{
+      event.preventDefault();
+      const service=request.querySelector('[data-contact]').dataset.contact;
+      const field=request.querySelector('.project-address');
+      const value=field.value.trim();
+      open(service,value?'address-assessment':service,value||undefined);
+      field.value='';
+    });
   });
   form.addEventListener('input',event=>{activeRequest=null;event.target.setCustomValidity?.('');});
   form.addEventListener('submit',async event=>{

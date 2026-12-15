@@ -1,8 +1,20 @@
 (() => {
   const tabs=[...document.querySelectorAll('.service-tab')];
   if(!tabs.length)return;
-  function select(tab,focus=false){
-    tabs.forEach(t=>{const active=t===tab;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;const panel=document.getElementById(t.getAttribute('aria-controls'));panel.hidden=!active;panel.inert=!active;const visual=document.getElementById(t.getAttribute('aria-controls').replace('service-panel-','service-visual-'));if(visual){visual.hidden=!active;visual.inert=!active;}});
+  const panelsById=new Map([...document.querySelectorAll('.service-panel')].map(p=>[p.id,p]));
+  function select(tab,focus=false,requested=tab.getAttribute('aria-controls')){
+    for(const item of tabs){
+      const active=item===tab;
+      item.setAttribute('aria-selected',String(active));item.tabIndex=active?0:-1;
+    }
+    for(const [id,panel] of panelsById){
+      const hidden=id!==requested;
+      const visual=document.getElementById(id.replace('service-panel-','service-visual-'));
+      panel.inert=panel.hidden=hidden;
+      if(visual)visual.inert=visual.hidden=hidden;
+      const example=document.getElementById(id.replace('service-panel-','service-example-'));
+      if(example)example.inert=example.hidden=hidden;
+    }
     if(focus)tab.focus();
   }
   tabs.forEach((tab,i)=>{
@@ -12,9 +24,16 @@
       e.preventDefault();select(tabs[n],true);
     });
   });
-  const linkedTab=()=>tabs.find(t=>'#'+t.getAttribute('aria-controls')===location.hash);
-  select(linkedTab()||tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs[0]);
-  window.addEventListener('hashchange',()=>{const tab=linkedTab();if(tab)select(tab);});
+  // Keep incoming links to the two specialist cases working within their parent scope.
+  function linkedPanel(){
+    const panel=panelsById.get(location.hash.slice(1));
+    if(!panel)return false;
+    const tab=document.getElementById('service-tab-'+panel.dataset.scope);
+    select(tab,false,panel.id);
+    return true;
+  }
+  if(!linkedPanel())select(tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs[0]);
+  window.addEventListener('hashchange',linkedPanel);
   const orientation=matchMedia('(max-width:1100px)');
   const updateOrientation=()=>tabs[0].closest('[role="tablist"]').setAttribute('aria-orientation',orientation.matches?'horizontal':'vertical');
   orientation.addEventListener('change',updateOrientation);updateOrientation();
@@ -28,7 +47,7 @@
       // the report frame stable. Hidden panels are restored synchronously.
       const panelStyle=getComputedStyle(panels);
       const width=panels.getBoundingClientRect().width-parseFloat(panelStyle.paddingLeft)-parseFloat(panelStyle.paddingRight);
-      const heights=[...panels.querySelectorAll('.service-panel')].map(panel=>{
+      const heights=[...panels.querySelectorAll('#service-panel-1,#service-panel-2,#service-panel-4')].map(panel=>{
         const hidden=panel.hidden,style=panel.getAttribute('style');
         panel.hidden=false;
         panel.style.cssText=`position:absolute;visibility:hidden;width:${width}px;pointer-events:none`;
@@ -39,24 +58,6 @@
       });
       const target=Math.ceil(Math.max(...heights))+'px';
       if(panels.style.getPropertyValue('--service-panel-height')!==target)panels.style.setProperty('--service-panel-height',target);
-      const catalogue=panels.closest('.audit-service-depth');
-      const reports=catalogue.querySelector('.service-visual-panels');
-      const reportWidth=reports.getBoundingClientRect().width;
-      const reportHeights=[...reports.querySelectorAll('.service-visual')].map(report=>{
-        const hidden=report.hidden,style=report.getAttribute('style');
-        report.hidden=false;
-        report.style.cssText=`position:absolute;visibility:hidden;width:${reportWidth}px;height:auto;min-height:0;pointer-events:none`;
-        const height=report.getBoundingClientRect().height;
-        report.hidden=hidden;
-        if(style===null)report.removeAttribute('style');else report.setAttribute('style',style);
-        return height;
-      });
-      const menuHeight=catalogue.querySelector('.service-menu').getBoundingClientRect().height+26;
-      const leftHeight=window.innerWidth>900?menuHeight+Math.max(...heights):0;
-      const productCards=catalogue.classList.contains('product-cards-v2');
-      const minimum=productCards?600:(catalogue.classList.contains('audit-simplified')?680:(window.innerWidth>=1800?890:840));
-      const reportTarget=Math.ceil(Math.max(...reportHeights,productCards?0:leftHeight,minimum))+'px';
-      if(reports.style.getPropertyValue('--service-report-height')!==reportTarget)reports.style.setProperty('--service-report-height',reportTarget);
     }else{
       const height=Math.max(...[...panels.querySelectorAll('.service-copy')].map(e=>e.getBoundingClientRect().height));
       panels.style.setProperty('--service-copy-height',Math.ceil(height)+'px');
@@ -66,5 +67,5 @@
   new ResizeObserver(alignRows).observe(panels);
   new MutationObserver(alignRows).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.fonts.ready.then(alignRows);
-  // Contextual requests and address hand-off live in contact-forms.js.
+  // Contextual requests live in contact-forms.js.
 })();
