@@ -62,26 +62,3 @@
 #solutions .dossier .paper-vapour canvas{pointer-events:none;vertical-align:top;backface-visibility:hidden}
 @media(min-width:541px){#solutions .dossier .proof-list{overflow-x:hidden}}
 @media(max-width:540px){#solutions .dossier .proof-list{overflow-x:auto;touch-action:pan-x pan-y;scrollbar-width:none}#solutions .dossier .proof-list::-webkit-scrollbar{display:none}}
-/* Public brief: the A3 title grid, with responsive, selectable type. */
-#solutions .intelligence-catalogue .dossier .folio:has(.brief-page){container-type:inline-size}
-#solutions .dossier .folio .brief-page{position:absolute;inset:5.5%;z-index:2;display:grid;grid-template-rows:10% 10% 29% 15% 36%;box-sizing:border-box;background:#fff;color:#111;padding:2.6cqw 3.1cqw;box-shadow:0 2px 5px #21232112;outline:1px solid #dadbd9;font-weight:400;letter-spacing:-.015em;line-height:1.12;text-align:left;user-select:text;pointer-events:auto}
-#solutions .brief-top{display:flex;gap:2cqw;align-items:baseline;font-weight:500;font-size:1.85cqw}
-#solutions .brief-top b{font-size:2.42cqw;font-weight:500;margin-right:4cqw}
-#solutions .brief-top span:last-child{margin-left:auto}
-#solutions .brief-page .brief-aim{font-size:2.42cqw;color:#414141;align-self:center}
-#solutions .brief-page .brief-q{font-size:4.74cqw;align-self:center;line-height:1.025;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
-#solutions .brief-page .brief-answer{font-size:2.28cqw;align-self:center;line-height:1.14}
-#solutions .brief-results{border-top:1px solid #d4d4d4;display:grid;grid-template-columns:43% 1fr;column-gap:2.4cqw;align-items:start;padding-top:2.2cqw;font-size:2.23cqw}
-#solutions .brief-results b{display:block;font-size:7.8cqw;line-height:1.05;font-weight:500;letter-spacing:-.03em;margin-bottom:1.45cqw}
-#solutions .brief-results>span+span b{color:#5959d6}
-#solutions .dossier .brief-page *{box-sizing:border-box}
-@media(max-width:540px){
- #solutions .dossier .folio:has(.brief-page){aspect-ratio:auto;padding:5.5% 4% 7%}
- #solutions .dossier .folio .brief-page{position:relative;inset:auto;display:flex;flex-direction:column;gap:3cqw;padding:4cqw;width:100%;min-height:95cqw;justify-content:space-between}
- #solutions .brief-page .brief-top{font-size:3.2cqw}#solutions .brief-page .brief-top b{font-size:3.4cqw;margin-right:1cqw}
- #solutions .brief-page .brief-aim,#solutions .brief-page .brief-answer,#solutions .brief-page .brief-q{align-self:start}
- #solutions .brief-page .brief-q{font-size:6.35cqw}
- #solutions .brief-page .brief-aim,#solutions .brief-page .brief-answer,#solutions .brief-page .brief-results{font-size:4cqw}
- #solutions .brief-page .brief-results{margin-top:0;padding-top:3cqw}
- #solutions .dossier .folio:has(.brief-page):before,#solutions .dossier .folio:has(.brief-page):after{display:none}
-}
