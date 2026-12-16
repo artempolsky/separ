@@ -1,0 +1,87 @@
+#solutions .intelligence-catalogue .intelligence-example.excerpt-heading{margin-bottom:19px}
+#solutions .intelligence-catalogue .dossier{min-width:0;align-self:start;color:#151515;max-width:100%;width:100%;--surface:#eff0ee;--line:#d7d8d5;--active:#6363d8}
+#solutions .intelligence-catalogue .dossier[hidden]{display:none!important}
+#solutions .dossier .folio{isolation:isolate;position:relative;overflow:hidden;cursor:default;width:100%;aspect-ratio:420/297;background:var(--surface);border:1px solid #e2e3e1}
+#solutions .folio:before,#solutions .folio:after,#solutions .folio>img{position:absolute;content:"";width:89%;height:89%;border:1px solid #dbdcd9;background:#fff;box-shadow:0 2px 4px #14151c0d;box-sizing:border-box;display:block;max-height:none;max-width:none;object-fit:contain}
+#solutions .folio:before{transform:translate(0,8px) scaleX(.98)}
+#solutions .folio:after{transform:translate(0,4px) scaleX(.99)}
+#solutions .folio>img{z-index:1;box-shadow:0 2px 5px #21232112;transition:none}
+.dossier .proof-rail{display:flex;align-items:center;gap:clamp(7px,.75vw,15px);width:100%;padding:12px 0;border-bottom:1px solid var(--line);box-sizing:border-box}
+.dossier .proof-list{display:flex;align-items:center;min-width:0;flex:1;justify-content:center;gap:clamp(5px,.54vw,11px)}
+#solutions .dossier .proof-thumb{background:#fff;aspect-ratio:420/297;flex:1 1 0;max-width:18%;min-width:0;box-sizing:border-box;outline:1px solid var(--line);outline-offset:0}
+#solutions .dossier .proof-thumb img{width:100%;height:100%;max-height:none;display:block;object-fit:contain;opacity:1}
+#solutions .dossier .proof-thumb[aria-pressed=true]{outline:1.5px solid var(--active);outline-offset:1px}
+#solutions .dossier .proof-thumb[aria-pressed=true] img{opacity:1}
+#solutions .dossier .proof-thumb:focus-visible{outline:2px solid #4242ab;outline-offset:2px}
+.dossier .step-prev,.dossier .step-next{width:7%;flex:none;min-height:44px}
+.paper-arrow{display:block;width:16px;height:16px;background:currentColor;clip-path:polygon(30% 0,80% 50%,30% 100%,22% 92%,64% 50%,22% 8%);pointer-events:none}
+.paper-arrow.prev{transform:scaleX(-1)}
+#solutions .dossier :is(.step-prev,.step-next)::before,#solutions .dossier :is(.step-prev,.step-next)::after{content:none}
+@media(prefers-reduced-motion:reduce){.dossier *{transition:none!important}}
+
+#solutions .intelligence-catalogue .service-visual-panels:has(>.dossier:not([hidden])){display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-items:start}
+#solutions .intelligence-catalogue .service-visual-panels:has(>.dossier:not([hidden]))>.excerpt-heading{grid-area:1/1;display:block;min-width:0;align-self:start}
+#solutions .intelligence-catalogue .service-visual-panels:has(>.dossier:not([hidden]))>.excerpt-heading[hidden]{display:block!important;visibility:hidden!important;pointer-events:none}
+#solutions .intelligence-catalogue .service-visual-panels>.dossier{grid-area:2/1}
+#solutions .dossier .folio{overflow-anchor:none}
+#solutions .dossier .folio>img{aspect-ratio:420/297;height:89%;width:89%;border:none;outline:1px solid #dadbd9}
+#solutions .dossier .proof-rail{box-sizing:border-box;height:clamp(64px,6.2vw,103px);padding:9px 0}
+#solutions .dossier .proof-list{height:100%;align-items:center;box-sizing:border-box;gap:clamp(6px,.61vw,10px)}
+#solutions .dossier .proof-thumb{flex:0 1 min(17%,106px);max-height:calc(100% - 5px);aspect-ratio:420/297}
+#solutions .dossier .proof-thumb img{display:block;min-width:0;min-height:0;max-width:100%}
+@media(max-width:540px){#solutions .dossier .proof-list{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;gap:8px}#solutions .dossier .proof-thumb{flex:0 0 min(calc((100% - 24px)/4),60px);max-width:60px}#solutions .dossier .proof-rail{height:66px}}
+@media print{@page{size:A3 landscape;margin:0}#solutions .dossier .folio img{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+@media(max-width:800px){
+ #solutions .intelligence-catalogue .service-panels:has(>:is(#service-panel-1,#service-panel-2,#service-panel-4):not([hidden])){display:grid!important;grid-template-columns:minmax(0,1fr);grid-template-rows:auto;align-items:stretch}
+ #solutions .intelligence-catalogue .service-panels:has(>:is(#service-panel-1,#service-panel-2,#service-panel-4):not([hidden]))>:is(#service-panel-1,#service-panel-2,#service-panel-4){display:flex!important;grid-area:1/1;min-width:0;align-self:stretch}
+ #solutions .intelligence-catalogue .service-panels:has(>:is(#service-panel-1,#service-panel-2,#service-panel-4):not([hidden]))>:is(#service-panel-1,#service-panel-2,#service-panel-4)[hidden]{visibility:hidden!important;pointer-events:none}
+}
+
+#solutions .dossier .folio .paper-vapour{width:89%;height:89%;left:5.5%;top:5.5%}
+.paper-vapour canvas{position:absolute;display:block;max-width:none;max-height:none;pointer-events:none}
+@media print{.paper-vapour{display:none!important}}
+
+#solutions .dossier .folio{display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+#solutions .dossier .folio,#solutions .dossier img,#solutions .dossier canvas{pointer-events:none;cursor:default;user-select:none;touch-action:pan-y;-webkit-touch-callout:none}
+#solutions .dossier .proof-thumb{position:relative;display:block}
+#solutions .dossier .proof-thumb img{display:block}
+#solutions .dossier .folio .paper-vapour{position:absolute;display:block;z-index:2;box-sizing:border-box;pointer-events:none;overflow:hidden;line-height:0;user-select:none}
+.dossier button{appearance:none;background:none;color:#191919;cursor:pointer;display:flex;align-items:center;justify-content:center;border:0;min-width:0;box-shadow:none;border-radius:0;padding:0}
+.dossier button:focus-visible{outline:2px solid #6363d8;outline-offset:-2px}
+@media(max-width:950px){.dossier .proof-rail{gap:5px}.dossier .proof-list{gap:5px}}
+@media(max-width:800px){#solutions .intelligence-catalogue .intelligence-example.excerpt-heading{margin-bottom:16px}.dossier .proof-rail{padding:7px 0}.dossier .step-prev,.dossier .step-next{min-width:28px}}
+
+#solutions .dossier .proof-list{overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain;pointer-events:auto;min-width:0;padding:4px;overflow-anchor:none}
+#solutions .dossier .proof-thumb{display:block;cursor:pointer;pointer-events:auto;user-select:none;touch-action:manipulation;appearance:none;border:0;padding:0;outline:1px solid #cdcfcc;outline-offset:0}
+#solutions .dossier .proof-thumb[aria-pressed=true]{outline:2px solid var(--active);outline-offset:1px}
+#solutions .dossier .proof-thumb:focus-visible{outline:2px solid #3939ac;outline-offset:2px}
+#solutions .dossier .proof-thumb img{width:100%;height:100%;object-fit:contain;cursor:pointer;pointer-events:none}
+#solutions .dossier .proof-rail{overflow-anchor:none}
+#solutions .dossier .paper-vapour{contain:strict;isolation:isolate}
+#solutions .dossier .paper-vapour canvas{pointer-events:none;vertical-align:top;backface-visibility:hidden}
+@media(min-width:541px){#solutions .dossier .proof-list{overflow-x:hidden}}
+@media(max-width:540px){#solutions .dossier .proof-list{overflow-x:auto;touch-action:pan-x pan-y;scrollbar-width:none}#solutions .dossier .proof-list::-webkit-scrollbar{display:none}}
+/* Public brief: the A3 title grid, with responsive, selectable type. */
+#solutions .intelligence-catalogue .dossier .folio:has(.brief-page){container-type:inline-size}
+#solutions .dossier .folio .brief-page{position:absolute;inset:5.5%;z-index:2;display:grid;grid-template-rows:10% 10% 29% 15% 36%;box-sizing:border-box;background:#fff;color:#111;padding:2.6cqw 3.1cqw;box-shadow:0 2px 5px #21232112;outline:1px solid #dadbd9;font-weight:400;letter-spacing:-.015em;line-height:1.12;text-align:left;user-select:text;pointer-events:auto}
+#solutions .brief-top{display:flex;gap:2cqw;align-items:baseline;font-weight:500;font-size:1.85cqw}
+#solutions .brief-top b{font-size:2.42cqw;font-weight:500;margin-right:4cqw}
+#solutions .brief-top span:last-child{margin-left:auto}
+#solutions .brief-page .brief-aim{font-size:2.42cqw;color:#414141;align-self:center}
+#solutions .brief-page .brief-q{font-size:4.74cqw;align-self:center;line-height:1.025;letter-spacing:-.025em;font-weight:500;text-wrap:balance}
+#solutions .brief-page .brief-answer{font-size:2.28cqw;align-self:center;line-height:1.14}
+#solutions .brief-results{border-top:1px solid #d4d4d4;display:grid;grid-template-columns:43% 1fr;column-gap:2.4cqw;align-items:start;padding-top:2.2cqw;font-size:2.23cqw}
+#solutions .brief-results b{display:block;font-size:7.8cqw;line-height:1.05;font-weight:500;letter-spacing:-.03em;margin-bottom:1.45cqw}
+#solutions .brief-results>span+span b{color:#5959d6}
+#solutions .dossier .brief-page *{box-sizing:border-box}
+@media(max-width:540px){
+ #solutions .dossier .folio:has(.brief-page){aspect-ratio:auto;padding:5.5% 4% 7%}
+ #solutions .dossier .folio .brief-page{position:relative;inset:auto;display:flex;flex-direction:column;gap:3cqw;padding:4cqw;width:100%;min-height:95cqw;justify-content:space-between}
+ #solutions .brief-page .brief-top{font-size:3.2cqw}#solutions .brief-page .brief-top b{font-size:3.4cqw;margin-right:1cqw}
+ #solutions .brief-page .brief-aim,#solutions .brief-page .brief-answer,#solutions .brief-page .brief-q{align-self:start}
+ #solutions .brief-page .brief-q{font-size:6.35cqw}
+ #solutions .brief-page .brief-aim,#solutions .brief-page .brief-answer,#solutions .brief-page .brief-results{font-size:4cqw}
+ #solutions .brief-page .brief-results{margin-top:0;padding-top:3cqw}
+ #solutions .dossier .folio:has(.brief-page):before,#solutions .dossier .folio:has(.brief-page):after{display:none}
+}

@@ -25,3 +25,15 @@
 .enquiry-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .research-concrete .research-advisory-contact{white-space:normal;max-width:100%}
 @media(max-width:600px){#contact-dialog{padding:28px 20px}.enquiry-grid{grid-template-columns:1fr}#contact-dialog .enquiry-actions{align-items:stretch;flex-direction:column;gap:12px}#contact-dialog .enquiry-actions .button{width:100%}#contact-dialog .enquiry-lead{font-size:17px}}
+
+#contact-dialog{width:min(660px,calc(100% - 32px));padding:32px}
+#contact-dialog h2{font-size:clamp(25px,2.45vw,34px);margin-bottom:24px}
+#contact-dialog .enquiry-grid{grid-template-columns:1fr}
+#contact-dialog textarea{min-height:96px}
+#contact-dialog .enquiry-status:empty{display:none}
+#contact-dialog .enquiry-actions{padding-top:0;border:0}
+#contact-dialog .enquiry-actions .button{width:100%;background:#111;color:#fff;border-color:#111}
+#contact-dialog .enquiry-actions .button:hover{background:#383838}
+#solutions .intelligence-catalogue .service-location{display:block;min-height:0}
+#solutions .intelligence-catalogue .service-location .service-action{width:100%;margin:0}
+@media(max-width:600px){#contact-dialog{padding:24px 19px}#contact-dialog h2{margin-bottom:18px}#enquiry-form,.enquiry-grid{gap:14px}}

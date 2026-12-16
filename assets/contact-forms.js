@@ -1,94 +1,73 @@
 (() => {
   'use strict';
-  const dialog=document.querySelector('#contact-dialog');
-  const form=document.querySelector('#enquiry-form');
-  if(!dialog||!form)return;
+  const dialog=document.querySelector('#contact-dialog'),form=document.querySelector('#enquiry-form');
+  if(!form||!dialog)return;
   const endpoint='/api/enquiry';
-  const contexts=['general','supply','portfolio','lending','territory','custom','advisory','research'];
-  const topic=form.elements.topic, locationField=form.elements.address, message=form.elements.message;
-  const submit=form.querySelector('[type="submit"]'), status=document.querySelector('#enquiry-status');
+  const types=['circular','portfolio','territory','advisory','research'];
+  const {email,detail,message}=form.elements;
+  const detailWrap=detail.closest('.enquiry-field');
+  const submit=form.querySelector('[type="submit"]'),status=document.querySelector('#enquiry-status');
   const success=document.querySelector('#enquiry-success');
   const drafts=new Map();
-  let activeRequest=null;
-  let current='general',source='header',pending=false,sent=false;
+  let activeRequest=null, current='circular',source='header',pending=false,sent=false;
   const language=()=>document.documentElement.lang;
   const copy=()=>window.SEPAR_CONTACT_COPY[language()]||window.SEPAR_CONTACT_COPY.en;
-  const index=()=>contexts.indexOf(current);
-  function remember(){if(!sent)drafts.set(current,{address:locationField.value,message:message.value});}
+  const spec=()=>copy().briefs[current];
   function render(){
-    const c=copy(),i=index();
-    document.querySelector('#dialog-title').textContent=sent?c.enquirySent:c.titles[i];
-    document.querySelector('#enquiry-lead').textContent=c.leads[i];
-    document.querySelector('#enquiry-lead').hidden=sent;
-    const old=topic.value;
-    topic.replaceChildren(...contexts.map((id,n)=>{const option=new Option(c.topics[n],id);return option;}));
-    topic.value=contexts.includes(old)?old:current;
-    document.querySelector('#enquiry-location-label').textContent=current==='supply'?c.enquirySite:c.enquiryLocation;
-    document.querySelector('#enquiry-message-label').textContent=current==='supply'?c.enquiryMessageOptional:c.enquiryMessage;
-    locationField.required=current==='supply';
-    message.required=current!=='supply';
-    message.placeholder=c.prompts[i];
+    const c=copy(),[title,field,hint,question,example]=spec();
+    document.querySelector('#dialog-title').textContent=sent?c.enquirySent:title;
+    form.dataset.context=current;
+    document.querySelector('#enquiry-detail-label').textContent=field?field+' ('+c.optional+')':'';
+    detailWrap.hidden=!field;
+    detail.disabled=!field;
+    detail.placeholder=hint;
+    detail.inputMode=current==='portfolio'?'numeric':'text';
+    detail.autocomplete=current==='circular'?'street-address':'off';
+    document.querySelector('#enquiry-message-label').textContent=question;
+    message.placeholder=example;
     submit.textContent=pending?c.enquirySending:c.enquirySend;
     if(status.textContent)status.textContent=c.enquiryError;
   }
-  function choose(context){
-    activeRequest=null;remember();current=contexts.includes(context)?context:'general';topic.value=current;
-    const draft=drafts.get(current)||{address:'',message:''};
-    locationField.value=draft.address;message.value=draft.message;status.textContent='';
-    render();
-  }
-  function open(context,where,address){
+  function open(button){
     if(!pending){
-      if(sent){form.reset();drafts.clear();sent=false;}
+      if(sent){form.reset();drafts.delete(current);sent=false;}
+      else drafts.set(current,{detail:detail.value,message:message.value});
+      const key=button.dataset.contact;
+      const selected=document.querySelector('.service-tab[aria-selected="true"]')?.dataset.service;
+      current=types.includes(key)?key:({lending:'portfolio',custom:'circular'}[key]||selected||(document.querySelector('[data-enquiry-source="article"]')?'advisory':'circular'));
+      source=button.dataset.enquirySource||key||'header';
+      const draft=drafts.get(current);
+      detail.value=draft?.detail||'';
+      message.value=draft?.message||'';
+      status.textContent='';
+      activeRequest=null;
       form.hidden=false;success.hidden=true;
-      choose(context);source=where;
-      if(typeof address==='string')locationField.value=address;
     }
-    document.dispatchEvent(new Event('separ:contact-open'));
     render();
+    document.dispatchEvent(new Event('separ:contact-open'));
+    dialog.scrollTop=0;
   }
-  document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListener('click',()=>{
-    if(!button.closest('.service-location'))open(button.dataset.contact||'general',button.dataset.enquirySource||button.dataset.contact||'header');
+  document.querySelectorAll('[data-contact]').forEach(button=>button.addEventListener('click',event=>{
+    event.preventDefault();open(button);
   }));
-  topic.addEventListener('change',()=>{const target=topic.value;choose(target);});
-  document.querySelector('#language')?.addEventListener('change',()=>queueMicrotask(render));
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  document.querySelectorAll('.service-location').forEach(request=>{
-    request.addEventListener('submit',event=>{
-      event.preventDefault();
-      const service=request.querySelector('[data-contact]').dataset.contact;
-      const field=request.querySelector('.project-address');
-      const value=field.value.trim();
-      open(service,value?'address-assessment':service,value||undefined);
-      field.value='';
-    });
-  });
   form.addEventListener('input',event=>{activeRequest=null;event.target.setCustomValidity?.('');});
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if(pending||sent)return;
-    for(const field of [form.elements.name,form.elements.email,form.elements.phone,form.elements.organisation,locationField,message])field.value=field.value.trim();
-    if(!form.reportValidity())return;
-    if(form.elements._honey.value)return;
+    for(const field of [email,detail,message])field.value=field.value.trim();
+    if(!form.reportValidity()||form.elements._honey.value)return;
+    const loc=['circular','territory'].includes(current);
+    const extra=!loc&&current!=='research'&&detail.value?spec()[1]+': '+detail.value+'\n':'';
     pending=true;status.textContent='';submit.disabled=true;
     form.setAttribute('aria-busy','true');
     form.querySelector('fieldset').disabled=true;
     render();
     const requestId=activeRequest ||= crypto.randomUUID();
-    const data={
-      name:form.elements.name.value,
-      email:form.elements.email.value,
-      phone:form.elements.phone.value,
-      organisation:form.elements.organisation.value,
-      topic:current,
-      address:locationField.value,
-      message:message.value,
-      language:language(),
-      source:source,
-      page:location.pathname,
-      request_id:requestId,
-      _honey:form.elements._honey.value
-    };
+    const data={name:'',email:email.value,phone:'',organisation:'',topic:current,
+      address:loc?detail.value:'',message:extra+message.value,language:language(),source,
+      page:location.pathname,request_id:requestId,_honey:form.elements._honey.value};
+
     try {
       const response=await fetch(endpoint,{
         method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
@@ -96,7 +75,7 @@
       });
       const result=await response.json();
       if(!response.ok||!(result.success===true||result.success==='true'))throw new Error('Unconfirmed submission');
-      sent=true;drafts.clear();form.reset();form.hidden=true;success.hidden=false;
+      sent=true;drafts.delete(current);form.reset();form.hidden=true;success.hidden=false;
       document.querySelector('#enquiry-success-text').textContent=copy().enquirySuccess;
       document.querySelector('#enquiry-success-text').focus();
     } catch {
@@ -110,4 +89,3 @@
   document.querySelector('#enquiry-done').addEventListener('click',()=>dialog.close());
   render();
 })();
-
