@@ -13,6 +13,7 @@ for(const area of document.querySelectorAll('.dossier')){
    index=(j+thumbs.length)%thumbs.length
 
    const selected=thumbs[index],pending=++request
+   document.dispatchEvent(new CustomEvent('separ:slide',{detail:{id:area.id,index}}))
 
    const page=selected.querySelector('img')
 
@@ -44,6 +45,18 @@ for(const area of document.querySelectorAll('.dossier')){
 
  }
 
+ const saved=history.state?.separGallery?.[area.id]
+ const params=new URLSearchParams(location.search)
+ const mapLink=area.id==='service-visual-1'&&params.get('view')==='project'&&params.get('sheet')==='5'
+ const initial=Number.isInteger(saved)?saved:mapLink?thumbs.findIndex(t=>t.querySelector('img[src*="study-1-map."]')):0
+ if(initial>0&&initial<thumbs.length)display(initial,false)
+ new MutationObserver(()=>{
+   if(!area.hidden&&index>0){
+     const el=thumbs[index], a=el.getBoundingClientRect(), b=rail.getBoundingClientRect()
+     if(a.right>b.right)rail.scrollLeft+=a.right-b.right+4
+     if(a.left<b.left)rail.scrollLeft+=a.left-b.left-4
+   }
+ }).observe(area,{attributes:true,attributeFilter:['hidden']})
  thumbs.forEach((b,i)=>b.addEventListener('click',()=>display(i,false)))
 
  area.querySelector('.step-prev').addEventListener('click',()=>display(index-1,false))
@@ -215,10 +228,4 @@ for(const el of sources){
 document.addEventListener('visibilitychange',play)
 
 still.addEventListener('change',()=>{for(const s of active.values())paint(s,0);play()})
-
-const firstTab=({regions:4,project:1,portfolio:2})[new URLSearchParams(location.search).get('view')]
-
-if(firstTab)document.getElementById('service-tab-'+firstTab).click()
-
-if(firstTab===1 && new URLSearchParams(location.search).get('sheet')==='5')document.querySelector('#service-visual-1 .proof-thumb img[src*="study-1-map."]').parentElement.click()
 })();

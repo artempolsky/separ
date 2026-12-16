@@ -14,7 +14,7 @@
   ])document.querySelector(selector)?.setAttribute(attribute,value);
   document.querySelector('#separ-schema').textContent=JSON.stringify(meta.schema);
   const url=new URL(location.href);url.pathname=path(language);url.searchParams.delete('lang');
-  if(/^https?:$/.test(url.protocol)&&url.href!==location.href)history.replaceState(null,'',url.pathname+url.search+url.hash);
+  if(/^https?:$/.test(url.protocol)&&url.href!==location.href)history.replaceState(history.state,'',url.pathname+url.search+url.hash);
   document.querySelectorAll('[data-preserve-lang]').forEach(link=>{
    const target=new URL(link.getAttribute('href'),location.href);
    if(target.origin!==location.origin)return;

@@ -2,6 +2,15 @@
   const tabs=[...document.querySelectorAll('.service-tab')];
   if(!tabs.length)return;
   const panelsById=new Map([...document.querySelectorAll('.service-panel')].map(p=>[p.id,p]));
+  // Store only the service and slide numbers on this history entry.
+  const entry={...history.state?.separGallery};
+  function remember(){
+    try {history.replaceState({...history.state,separGallery:entry},'');} catch {}
+  }
+  document.addEventListener('separ:slide',event=>{
+    entry[event.detail.id]=event.detail.index;
+    remember();
+  });
   function select(tab,focus=false,requested=tab.getAttribute('aria-controls')){
     for(const item of tabs){
       const active=item===tab;
@@ -15,6 +24,7 @@
       const example=document.getElementById(id.replace('service-panel-','service-example-'));
       if(example)example.inert=example.hidden=hidden;
     }
+    entry.panel=requested;remember();
     if(focus)tab.focus();
   }
   tabs.forEach((tab,i)=>{
@@ -32,8 +42,13 @@
     select(tab,false,panel.id);
     return true;
   }
-  if(!linkedPanel())select(tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs[0]);
-  window.addEventListener('hashchange',linkedPanel);
+  const previous=panelsById.get(entry.panel);
+  const view=new URLSearchParams(location.search).get('view');
+  const byView=tabs.find(t=>({'service-tab-1':'project','service-tab-2':'portfolio','service-tab-4':'regions'})[t.id]===view);
+  if(previous)select(document.getElementById('service-tab-'+previous.dataset.scope),false,previous.id);
+  else if(byView)select(byView);
+  else if(!linkedPanel())select(tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs[0]);
+  window.addEventListener('hashchange',()=>{if(!linkedPanel())remember();});
   const orientation=matchMedia('(max-width:1100px)');
   const updateOrientation=()=>tabs[0].closest('[role="tablist"]').setAttribute('aria-orientation',orientation.matches?'horizontal':'vertical');
   orientation.addEventListener('change',updateOrientation);updateOrientation();
