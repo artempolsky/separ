@@ -45,9 +45,10 @@
   const previous=panelsById.get(entry.panel);
   const view=new URLSearchParams(location.search).get('view');
   const byView=tabs.find(t=>({'service-tab-1':'project','service-tab-2':'portfolio','service-tab-4':'regions'})[t.id]===view);
-  if(previous)select(document.getElementById('service-tab-'+previous.dataset.scope),false,previous.id);
+  // Normal opens and reloads start on Project. History traversal may restore a previous tab.
+  if(previous&&performance.getEntriesByType?.('navigation')[0]?.type==='back_forward')select(document.getElementById('service-tab-'+previous.dataset.scope),false,previous.id);
   else if(byView)select(byView);
-  else if(!linkedPanel())select(tabs.find(t=>t.getAttribute('aria-selected')==='true')||tabs[0]);
+  else if(!linkedPanel())select(document.getElementById('service-tab-1')||tabs[0]);
   window.addEventListener('hashchange',()=>{if(!linkedPanel())remember();});
   const orientation=matchMedia('(max-width:1100px)');
   const updateOrientation=()=>tabs[0].closest('[role="tablist"]').setAttribute('aria-orientation',orientation.matches?'horizontal':'vertical');

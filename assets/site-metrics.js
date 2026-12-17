@@ -5,14 +5,18 @@
  const page=document.body.dataset.page==='field-article'?'/reuseconrete.html':'/';
  let count=0,last='';
  const send=(event,detail)=>{
-  if(count>=40||last===event+':'+detail)return;
+  if(count>=40||(event!=='enquiry_open'&&last===event+':'+detail))return;
   last=event+':'+detail;count++;
   fetch('/api/metrics',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',keepalive:true,body:JSON.stringify({event,detail,page,locale:document.documentElement.lang||'en'})}).catch(()=>{});
  };
  document.addEventListener('click',event=>{
   if(!event.isTrusted)return;
   const target=event.target.closest('button,a');if(!target)return;
-  if(target.matches('[data-contact]'))send('enquiry_open',target.dataset.contact||'general');
+  if(target.matches('[data-contact]')){
+   // The button handler has already resolved the actual form, including header and menu.
+   const topic=document.querySelector('#contact-dialog[open] #enquiry-form')?.dataset.context;
+   if(topic)send('enquiry_open',topic);
+  }
   if(target.matches('.service-tab')&&target.dataset.service)send('service_select',target.dataset.service);
   if(target.tagName==='A'){
    let url;try{url=new URL(target.href);}catch{return;}
